@@ -1,3 +1,9 @@
+// ================================================================
+// PART 9 — Compared with Part 8
+// Changes: typed response serialization, KEYS command, hash-table
+// iteration, and variable-length responses with size validation.
+// ================================================================
+
 // stdlib
 #include <assert.h>
 #include <stdint.h>
@@ -55,6 +61,7 @@ static void fd_set_nb(int fd) {
 
 const size_t k_max_msg = 32 << 20;  // likely larger than the kernel buffer
 
+// --- PART 9: named byte buffer for incoming and outgoing data ---
 typedef std::vector<uint8_t> Buffer;
 
 // append to the back
@@ -155,6 +162,7 @@ parse_req(const uint8_t *data, size_t size, std::vector<std::string> &out) {
     return 0;
 }
 
+// --- PART 9: typed response protocol replaces status/data responses ---
 // error code for TAG_ERR
 enum {
     ERR_UNKNOWN = 1,    // unknown command
@@ -241,6 +249,7 @@ static uint64_t str_hash(const uint8_t *data, size_t len) {
     return h;
 }
 
+// --- PART 9: command handlers return typed values ---
 static void do_get(std::vector<std::string> &cmd, Buffer &out) {
     // a dummy `Entry` just for the lookup
     Entry key;
@@ -290,6 +299,7 @@ static void do_del(std::vector<std::string> &cmd, Buffer &out) {
     return out_int(out, node ? 1 : 0);
 }
 
+// --- PART 9: KEYS command uses hash-table iteration ---
 static bool cb_keys(HNode *node, void *arg) {
     Buffer &out = *(Buffer *)arg;
     const std::string &key = container_of(node, Entry, node)->key;
@@ -316,6 +326,7 @@ static void do_request(std::vector<std::string> &cmd, Buffer &out) {
     }
 }
 
+// --- PART 9: build and validate variable-length response frames ---
 static void response_begin(Buffer &out, size_t *header) {
     *header = out.size();       // messege header position
     buf_append_u32(out, 0);     // reserve space

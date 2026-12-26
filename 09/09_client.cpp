@@ -1,3 +1,9 @@
+// ================================================================
+// PART 9 — Compared with Part 8
+// Part 9 replaces the old status-based response format with typed
+// response tags: NIL, ERR, STR, INT, DBL, and ARR.
+// ================================================================
+
 #include <assert.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -73,6 +79,7 @@ static int32_t send_req(int fd, const std::vector<std::string> &cmd) {
     return write_all(fd, wbuf, 4 + len);
 }
 
+// --- PART 9: typed response tags and response deserialization ---
 enum {
     TAG_NIL = 0,    // nil
     TAG_ERR = 1,    // error code + msg

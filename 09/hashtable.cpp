@@ -124,6 +124,11 @@ size_t hm_size(HMap *hmap) {
     return hmap->newer.size + hmap->older.size;
 }
 
+// ================================================================
+// PART 9 — Compared with Part 8
+// Implements hm_foreach() to traverse both HTab instances.
+// ================================================================
+// --- PART 9: callback traversal across a single hash table ---
 static bool h_foreach(HTab *htab, bool (*f)(HNode *, void *), void *arg) {
     for (size_t i = 0; htab->mask != 0 && i <= htab->mask; i++) {
         for (HNode *node = htab->tab[i]; node != NULL; node = node->next) {
@@ -135,6 +140,7 @@ static bool h_foreach(HTab *htab, bool (*f)(HNode *, void *), void *arg) {
     return true;
 }
 
+// --- PART 9: traverse both progressive-rehashing tables ---
 void hm_foreach(HMap *hmap, bool (*f)(HNode *, void *), void *arg) {
     h_foreach(&hmap->newer, f, arg) && h_foreach(&hmap->older, f, arg);
 }

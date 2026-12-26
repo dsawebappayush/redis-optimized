@@ -31,4 +31,10 @@ HNode *hm_delete(HMap *hmap, HNode *key, bool (*eq)(HNode *, HNode *));
 void   hm_clear(HMap *hmap);
 size_t hm_size(HMap *hmap);
 // invoke the callback on each node until it returns false
+// --- PART 9: hash-table iteration callback API ---
 void   hm_foreach(HMap *hmap, bool (*f)(HNode *, void *), void *arg);
+
+// ================================================================
+// PART 9 — Compared with Part 8
+// Adds hm_foreach() so the server can list all KEYS in both tables.
+// ================================================================

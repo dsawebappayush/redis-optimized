@@ -1,5 +1,0 @@
----
-triple:          'arm64-apple-darwin'
-binary-path:     '/Users/ayush/Desktop/Projects/redis/06/server'
-relocations:     []
-...
